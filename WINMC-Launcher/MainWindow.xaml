@@ -1,0 +1,199 @@
+<Window x:Class="Winmc.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="WINMC 启动器" Height="760" Width="1200" MinHeight="640" MinWidth="1000"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="{StaticResource BgBrush}" FontFamily="{StaticResource UiFont}"
+        TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="RootBorder" BorderBrush="#D8DFDA" BorderThickness="1" Background="{StaticResource BgBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="42"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="212"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 标题栏 -->
+            <Grid Grid.Row="0" Grid.ColumnSpan="2" Background="#FAFBFA" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Border Width="20" Height="20" CornerRadius="6" Background="{StaticResource AccentBrush}">
+                        <TextBlock Text="W" Foreground="White" FontSize="12" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="WINMC 启动器" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#5C6B63"/>
+                    <Border Background="#EAF4EE" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="VersionBadge" Text="2.4" FontSize="10" Foreground="{StaticResource AccentDarkBrush}"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="—" Style="{StaticResource TitleBarButton}" FontFamily="Microsoft YaHei UI"
+                            FontSize="13" Click="BtnMin_Click" ToolTip="最小化"/>
+                    <Button x:Name="BtnMax" Content="□" Style="{StaticResource TitleBarButton}" FontFamily="Microsoft YaHei UI"
+                            FontSize="11" Click="BtnMax_Click" ToolTip="最大化"/>
+                    <Button Content="✕" Style="{StaticResource TitleBarButton}" FontFamily="Microsoft YaHei UI"
+                            FontSize="12" Click="BtnClose_Click" ToolTip="关闭"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 侧边栏 -->
+            <Border Grid.Row="1" Grid.Column="0" Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Margin="18,16,18,12">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="36" Height="36" CornerRadius="10">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#41B874" Offset="0"/>
+                                        <GradientStop Color="#237A46" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBlock Text="W" Foreground="White" FontSize="19" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="WINMC" FontSize="15" FontWeight="SemiBold"/>
+                                <TextBlock Text="Minecraft 启动器" FontSize="10" Foreground="{StaticResource SubTextBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1">
+                        <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="&#xE80F;" Content="主页"
+                                     IsChecked="True" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavVersions" Style="{StaticResource NavItem}" Tag="&#xE7FC;" Content="版本管理"
+                                     Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavDownload" Style="{StaticResource NavItem}" Tag="&#xE896;" Content="下载游戏"
+                                     Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavResources" Style="{StaticResource NavItem}" Tag="&#xE8F1;" Content="资源下载"
+                                     Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavMultiplayer" Style="{StaticResource NavItem}" Tag="&#xE774;" Content="联机大厅"
+                                     Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavFeedback" Style="{StaticResource NavItem}" Tag="&#xE939;" Content="反馈中心"
+                                     Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" Tag="&#xE713;" Content="设置"
+                                     Checked="Nav_Checked"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="2" Margin="14,0,14,14" Padding="12,10" Background="#F6FAF7" CornerRadius="9"
+                            Cursor="Hand" MouseLeftButtonUp="SideAccount_Click" ToolTip="点这里切换账户">
+                        <StackPanel>
+                            <TextBlock x:Name="SideVersion" Text="未选择版本" FontSize="11" Foreground="#4A5A51"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="SideAccount" Text="离线账户" FontSize="11" Foreground="{StaticResource SubTextBrush}"
+                                       Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 页面容器：节日期间这里会垫上节日壁纸，平时完全透明不可见 -->
+            <Grid Grid.Row="1" Grid.Column="1">
+                <Image x:Name="FestivalBg" Stretch="UniformToFill" Opacity="0" Visibility="Collapsed"
+                       IsHitTestVisible="False"/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 节日横幅：无节日时 Collapsed，不占任何空间 -->
+                    <Border x:Name="FestivalBanner" Visibility="Collapsed" Margin="22,14,22,0"
+                            CornerRadius="12" BorderThickness="0" ClipToBounds="True">
+                        <Grid>
+                            <Border x:Name="FestivalBannerBg" CornerRadius="12"/>
+                            <Border x:Name="FestivalBannerTint" CornerRadius="12"/>
+                            <Grid Margin="16,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="42" Height="42" CornerRadius="21" Background="#33FFFFFF"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="FestivalEmoji" Text="新" FontSize="19" FontWeight="Bold"
+                                           Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="FestivalTitle" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                                <TextBlock x:Name="FestivalText" FontSize="11.5" Foreground="#E6FFFFFF"
+                                           TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="BtnFestivalWish" FontSize="11.5" Cursor="Hand"
+                                        Padding="12,4" Margin="0,0,8,0" Foreground="White" Background="#26FFFFFF"
+                                        BorderThickness="0" Click="BtnFestivalWish_Click">
+                                    <Button.Content>
+                                        <TextBlock Text="查看祝福" Foreground="White"/>
+                                    </Button.Content>
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="7">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="bd" Property="Background" Value="#40FFFFFF"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Button Content="✕" FontSize="12" Cursor="Hand" Foreground="#CCFFFFFF"
+                                        Background="Transparent" BorderThickness="0" Padding="4,0"
+                                        ToolTip="收起横幅" Click="BtnFestivalClose_Click"/>
+                            </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <ContentControl x:Name="PageHost" Grid.Row="1" Margin="0"/>
+                </Grid>
+            </Grid>
+
+            <!-- 状态栏 -->
+            <Border Grid.Row="2" Grid.ColumnSpan="2" Background="White" BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="0,1,0,0" Padding="16,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="StatusText" Text="就绪" FontSize="12" Foreground="{StaticResource SubTextBrush}"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <ProgressBar x:Name="StatusProgress" Grid.Column="1" Width="200" Margin="16,0"
+                                 Style="{StaticResource StdProgressBar}" Visibility="Collapsed" Minimum="0" Maximum="100"/>
+                    <Button x:Name="BtnCancel" Grid.Column="2" Content="取消启动" Style="{StaticResource DangerButton}"
+                            Padding="12,3" Margin="0,0,14,0" FontSize="12" Visibility="Collapsed" Click="BtnCancel_Click"/>
+                    <Button Grid.Column="3" Content="反馈" Style="{StaticResource LinkButton}" Click="BtnFeedback_Click" Margin="0,0,14,0"/>
+                    <Button Grid.Column="4" Content="运行日志" Style="{StaticResource LinkButton}" Click="BtnLog_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

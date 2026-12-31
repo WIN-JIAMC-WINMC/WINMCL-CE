@@ -1,0 +1,349 @@
+<UserControl x:Class="Winmc.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource UiFont}">
+    <Grid Margin="22,18,22,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,14">
+            <TextBlock Text="设置" Style="{StaticResource H1}"/>
+            <TextBlock Text="游戏目录、Java、内存与账户" Style="{StaticResource Sub}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- 游戏 -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="游戏" Style="{StaticResource H2}"/>
+                        <TextBlock Text="游戏目录（.minecraft 所在位置）" Style="{StaticResource Label}" Margin="0,14,0,6"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtGameDir" Style="{StaticResource StdTextBox}" Height="34"/>
+                            <Button Grid.Column="1" Content="浏览…" Style="{StaticResource SecondaryButton}" Height="34"
+                                    Margin="10,0,0,0" Click="BtnBrowseGameDir_Click"/>
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <CheckBox x:Name="ChkIsolation" Content="版本隔离（每个版本独立的 mods、存档、配置）"
+                                      Style="{StaticResource StdCheckBox}"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <TextBlock Text="窗口" VerticalAlignment="Center" Style="{StaticResource Sub}"/>
+                                <TextBox x:Name="TxtWidth" Width="70" Height="32" Margin="8,0,0,0" Style="{StaticResource StdTextBox}"
+                                         TextAlignment="Center"/>
+                                <TextBlock Text="×" VerticalAlignment="Center" Margin="6,0"/>
+                                <TextBox x:Name="TxtHeight" Width="70" Height="32" Style="{StaticResource StdTextBox}"
+                                         TextAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 官网账号 / 云同步 -->
+    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+      <Border.Resources>
+        <Style TargetType="PasswordBox">
+          <Setter Property="Background" Value="{StaticResource CardBrush}"/>
+          <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+          <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+          <Setter Property="BorderThickness" Value="1"/>
+          <Setter Property="Padding" Value="10,7"/>
+          <Setter Property="FontSize" Value="13"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="PasswordBox">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                  <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                VerticalAlignment="Center"/>
+                </Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Border.Resources>
+      <StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="WINMC 账号" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <Border x:Name="CloudStateBadge" Background="#1E3A5F" CornerRadius="4" Padding="8,2"
+                  Margin="10,0,0,0" VerticalAlignment="Center">
+            <TextBlock x:Name="CloudStateText" Text="未登录" FontSize="11" Foreground="#9FC7FF"/>
+          </Border>
+        </StackPanel>
+        <TextBlock Text="登录 winmc.pages.dev 账号后，可同步设置、默认服务器和下载记录；不登录也能照常使用全部本地功能。同步内容不含微软令牌和外置登录密码。"
+                   Style="{StaticResource Sub}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,12"/>
+
+        <!-- 未登录 -->
+        <StackPanel x:Name="CloudSignedOut">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="用户名" FontSize="12" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+              <TextBox x:Name="TxtCloudUser" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="密码" FontSize="12" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+              <PasswordBox x:Name="TxtCloudPassword"/>
+            </StackPanel>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Button x:Name="BtnCloudLogin" Content="登录并同步" Style="{StaticResource PrimaryButton}"
+                    Padding="14,6" Click="BtnCloudLogin_Click"/>
+            <Button Content="去官网注册" Padding="14,6" Margin="8,0,0,0" Click="BtnCloudRegister_Click"/>
+            <TextBlock x:Name="CloudLoginMsg" FontSize="12" VerticalAlignment="Center"
+                       Margin="12,0,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+          <TextBlock Text="密码只用于本次登录验证，本地只保存会话令牌，不保存密码。"
+                     Style="{StaticResource Sub}" FontSize="11" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- 已登录 -->
+        <StackPanel x:Name="CloudSignedIn" Visibility="Collapsed">
+          <TextBlock x:Name="CloudWhoText" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock x:Name="CloudSyncInfo" FontSize="12" Style="{StaticResource Sub}" Margin="0,4,0,10"/>
+          <WrapPanel>
+            <Button x:Name="BtnCloudUpload" Content="↑ 上传本地设置" Padding="14,6" Margin="0,0,8,8"
+                    Click="BtnCloudUpload_Click"/>
+            <Button x:Name="BtnCloudPull" Content="↓ 拉取云端设置" Padding="14,6" Margin="0,0,8,8"
+                    Click="BtnCloudPull_Click"/>
+            <Button Content="打开账号中心" Padding="14,6" Margin="0,0,8,8" Click="BtnCloudCenter_Click"/>
+            <Button Content="退出登录" Padding="14,6" Margin="0,0,8,8" Click="BtnCloudLogout_Click"/>
+          </WrapPanel>
+          <TextBlock Text="默认服务器（留空用启动器内置地址，会随设置一起同步）" FontSize="12"
+                     Style="{StaticResource Sub}" Margin="0,4,0,4"/>
+          <TextBox x:Name="TxtDefaultServer" FontSize="13" LostFocus="TxtDefaultServer_LostFocus"/>
+          <TextBlock x:Name="CloudActionMsg" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Java -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="Java" Style="{StaticResource H2}"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="重新扫描" Style="{StaticResource LinkButton}" Click="BtnScanJava_Click"/>
+                                <Button Content="手动指定" Style="{StaticResource LinkButton}" Margin="14,0,0,0" Click="BtnBrowseJava_Click"/>
+                            </StackPanel>
+                        </Grid>
+                        <ComboBox x:Name="JavaCombo" Style="{StaticResource StdComboBox}" Height="36" Margin="0,12,0,0"/>
+                        <CheckBox x:Name="ChkAutoJava" Content="缺少对应 Java 时自动下载（Adoptium）" Style="{StaticResource StdCheckBox}"
+                                  Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 内存 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="内存与启动参数" Style="{StaticResource H2}"/>
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="最大内存 (MB)" Style="{StaticResource Label}"/>
+                                <TextBox x:Name="TxtMaxMem" Style="{StaticResource StdTextBox}" Height="34"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="最小内存 (MB)" Style="{StaticResource Label}"/>
+                                <TextBox x:Name="TxtMinMem" Style="{StaticResource StdTextBox}" Height="34"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="12,0,0,0">
+                                <TextBlock Text="额外 JVM 参数" Style="{StaticResource Label}"/>
+                                <TextBox x:Name="TxtJvmArgs" Style="{StaticResource StdTextBox}" Height="34"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="额外游戏参数" Style="{StaticResource Label}" Margin="0,10,0,6"/>
+                        <TextBox x:Name="TxtGameArgs" Style="{StaticResource StdTextBox}" Height="34"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 账户 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="账户" Style="{StaticResource H2}"/>
+                                <TextBlock Text="启动器记住所有登录过的身份，启动游戏时用当前选中的那个。"
+                                           Style="{StaticResource Sub}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <Button x:Name="BtnManageAccounts" Content="管理账户" Style="{StaticResource SecondaryButton}"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" Padding="14,6" FontSize="12.5"
+                                    Click="BtnManageAccounts_Click"/>
+                        </Grid>
+
+                        <Border Margin="0,12,0,0" Padding="12,10" CornerRadius="10" BorderThickness="1"
+                                BorderBrush="{StaticResource LineBrush}" Background="{StaticResource CardBrush}"
+                                Cursor="Hand" MouseLeftButtonUp="ActiveCard_Click" ToolTip="打开账户列表">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock x:Name="ActiveAccName" Text="Steve" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="ActiveAccSub" Text="离线模式 · 本地" Style="{StaticResource Sub}"
+                                               Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="ActiveAccCount" Text="共 1 个账户" Style="{StaticResource Sub}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="添加账户" Style="{StaticResource Label}" Margin="0,16,0,6"/>
+                        <ComboBox x:Name="AccountTypeCombo" Style="{StaticResource StdComboBox}" Width="220"
+                                  HorizontalAlignment="Left" Margin="0,0,0,0" SelectionChanged="AccountType_Changed">
+                            <ComboBoxItem Content="离线模式" IsSelected="True"/>
+                            <ComboBoxItem Content="微软正版登录"/>
+                            <ComboBoxItem Content="外置登录（Yggdrasil）"/>
+                        </ComboBox>
+
+                        <StackPanel x:Name="OfflinePanel" Margin="0,14,0,0">
+                            <TextBlock Text="游戏昵称" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtPlayerName" Style="{StaticResource StdTextBox}" Width="260" Height="34"
+                                     HorizontalAlignment="Left"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button x:Name="BtnAddOfflineAccount" Content="添加为离线账户" Style="{StaticResource SecondaryButton}"
+                                        Height="32" Padding="14,0" FontSize="12.5" Click="BtnAddOfflineAccount_Click"/>
+                                <TextBlock Text="同一昵称只会有一个账户；加完会自动设为当前账户。"
+                                           Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="离线模式的 UUID 由昵称生成，服务器使用正版验证时将无法进入。"
+                                       Style="{StaticResource Sub}" Margin="0,8,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="MsPanel" Margin="0,14,0,0" Visibility="Collapsed">
+                            <TextBlock x:Name="MsStatus" Style="{StaticResource Sub}" Text="尚未登录微软账户"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Content="开始微软登录" Style="{StaticResource PrimaryButton}" Height="34" Width="140"
+                                        Click="BtnMsLogin_Click"/>
+                                <TextBlock Text="会打开浏览器，输入设备码完成授权" Style="{StaticResource Sub}"
+                                           VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel x:Name="YggPanel" Margin="0,14,0,0" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="验证服务器地址" Style="{StaticResource Label}"/>
+                                    <TextBox x:Name="TxtYggServer" Style="{StaticResource StdTextBox}" Height="34"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="邮箱 / 角色名" Style="{StaticResource Label}"/>
+                                    <TextBox x:Name="TxtYggEmail" Style="{StaticResource StdTextBox}" Height="34"/>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="密码" Style="{StaticResource Label}" Margin="0,10,0,6"/>
+                            <PasswordBox x:Name="TxtYggPassword" Style="{StaticResource StdPasswordBox}" Width="260"
+                                         HorizontalAlignment="Left"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Button Content="登录外置账户" Style="{StaticResource PrimaryButton}" Height="34" Width="130"
+                                        Click="BtnYggLogin_Click"/>
+                                <TextBlock x:Name="YggStatus" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 下载 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="下载" Style="{StaticResource H2}"/>
+                        <CheckBox x:Name="ChkMirror" Content="使用 BMCLAPI 国内镜像（推荐国内网络）"
+                                  Style="{StaticResource StdCheckBox}" Margin="0,12,0,0"/>
+                        <Grid Margin="0,12,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="并发下载线程" Style="{StaticResource Sub}" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="ThreadCombo" Width="90" Height="32" Margin="10,0,0,0" Style="{StaticResource StdComboBox}">
+                                    <ComboBoxItem Content="8"/>
+                                    <ComboBoxItem Content="16" IsSelected="True"/>
+                                    <ComboBoxItem Content="32"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <Button Content="打开数据目录" Style="{StaticResource LinkButton}" HorizontalAlignment="Right"
+                                    VerticalAlignment="Center" Click="BtnOpenData_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 反馈与支持 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="反馈与支持" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   Text="启动器崩溃、下载卡住、想加功能，都可以点下面的按钮直接写给我们；内容和版本号会自动带过去，不用另外描述环境。"/>
+                        <Grid Margin="0,14,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="打开反馈窗口" Style="{StaticResource PrimaryButton}" Width="150" Height="38"
+                                        Click="BtnFeedback_Click"/>
+                                <Button Content="在官网上反馈" Style="{StaticResource LinkButton}" Margin="16,0,0,0"
+                                        VerticalAlignment="Center" Click="BtnFeedbackWeb_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 游戏角色绑定 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="绑定游戏角色" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="GameBindText" Style="{StaticResource Sub}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   Text="还没有绑定游戏角色。登录后可把启动器当前的游戏账户绑到官网账号上。"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button x:Name="BtnBindGame" Content="绑定当前游戏角色" Style="{StaticResource PrimaryButton}"
+                                    Width="150" Height="36" Click="BtnBindGame_Click"/>
+                            <Button x:Name="BtnUnbindGame" Content="解除绑定" Style="{StaticResource LinkButton}"
+                                    Margin="14,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"
+                                    Click="BtnUnbindGame_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 节日庆祝 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="节日庆祝" Style="{StaticResource H2}"/>
+                        <CheckBox x:Name="ChkFestival" Content="节日期间显示祝福弹窗、首页横幅与节日壁纸"
+                                  Style="{StaticResource StdCheckBox}" Margin="0,12,0,0"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   Text="元旦、春节、国庆、中秋、圣诞等节日会自动换上对应装扮；平常日子界面保持原样。"/>
+                        <Grid Margin="0,12,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="预览节日" Style="{StaticResource Sub}" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="FestivalCombo" Width="120" Height="32" Margin="10,0,0,0"
+                                          Style="{StaticResource StdComboBox}"/>
+                            </StackPanel>
+                            <Button Content="预览祝福弹窗" Style="{StaticResource LinkButton}" HorizontalAlignment="Right"
+                                    VerticalAlignment="Center" Click="BtnPreviewFestival_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <TextBlock x:Name="SaveHint" Style="{StaticResource Sub}" VerticalAlignment="Center"
+                       Text="修改后记得保存；账户登录信息会自动保存。"/>
+            <Button Content="保存设置" Style="{StaticResource PrimaryButton}" Width="140" Height="38"
+                    HorizontalAlignment="Right" Click="BtnSave_Click"/>
+        </Grid>
+    </Grid>
+</UserControl>

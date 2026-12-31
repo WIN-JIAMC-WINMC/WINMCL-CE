@@ -1,0 +1,16 @@
+# 构建产物
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# 打包用的重量级文件（由发布流程生成，不入库）
+WINMCL_CE/payload/WINMC-Launcher.exe
+WINMCL_CE/payload/VERSION.txt
+
+# 临时文件
+*.part
+*.tmp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,231 @@
+<UserControl x:Class="Winmc.Views.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource UiFont}">
+    <Grid Margin="22,18,22,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部：启动区 + 状态卡 -->
+        <Grid Grid.Row="0" Height="248">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="296"/>
+            </Grid.ColumnDefinitions>
+
+            <Border CornerRadius="14" Padding="26,22" ClipToBounds="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#39AC6C" Offset="0"/>
+                        <GradientStop Color="#1E7A47" Offset="0.62"/>
+                        <GradientStop Color="#17603A" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                    <Grid>
+                    <Ellipse Width="260" Height="260" Fill="#FFFFFF" Opacity="0.05" HorizontalAlignment="Right"
+                             VerticalAlignment="Top" Margin="0,-120,-60,0"/>
+                    <Ellipse Width="180" Height="180" Fill="#FFFFFF" Opacity="0.05" HorizontalAlignment="Right"
+                             VerticalAlignment="Bottom" Margin="0,0,60,-90"/>
+                    <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="#2EFFFFFF" CornerRadius="11"
+                            Padding="10,4">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="SrvDot" Width="7" Height="7" Fill="#94A3B8" VerticalAlignment="Center" Margin="0,0,7,0"
+                                     ToolTip="服务器状态"/>
+                            <TextBlock x:Name="ServerBadge" Text="b4.tudouai.cn:30010" Foreground="#D6E6F8" FontSize="11"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ServerStatusText" Text="查询中…" Foreground="#E0B34C" FontSize="10"
+                                       VerticalAlignment="Center" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="欢迎回来" Foreground="#C9EAD7" FontSize="12"/>
+                            <TextBlock x:Name="HeroVersion" Text="还没有安装版本" Foreground="White" FontSize="30"
+                                       FontWeight="Bold" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="HeroSub" Text="去「下载游戏」装一个版本吧" Foreground="#B5DEC4"
+                                       FontSize="12" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                            <Button x:Name="BtnPlay" Content="启动游戏" Height="46" Width="168" Click="BtnPlay_Click"
+                                    Background="White" Foreground="#17603A" FontSize="15" FontWeight="SemiBold"
+                                    Cursor="Hand" BorderThickness="0">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#E9F6EE"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="bd" Property="Background" Value="#D5E4DA"/>
+                                                <Setter Property="Foreground" Value="#7C9486"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button Content="版本管理" Height="46" Width="120" Margin="10,0,0,0" Click="BtnManage_Click"
+                                    Background="#00000000" Foreground="White" BorderBrush="#8CC7A6" BorderThickness="1"
+                                    FontSize="13" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10"
+                                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#2A8B52"/>
+                                                <Setter TargetName="bd" Property="BorderBrush" Value="#2A8B52"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        <Button x:Name="BtnJoin" Content="一键进服" Height="46" Width="120" Margin="10,0,0,0" Click="BtnJoin_Click"
+                                    Background="#E0B34C" Foreground="#0B1E3A" BorderThickness="0"
+                                    FontSize="14" FontWeight="SemiBold" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#F2C966"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="bd" Property="Background" Value="#22344F"/>
+                                                <Setter Property="Foreground" Value="#7C8CA4"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <StackPanel>
+                        <TextBlock Text="联机状态" Style="{StaticResource Label}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                            <Ellipse x:Name="NetDot" Width="9" Height="9" Fill="#C3CFC8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="NetState" Text="未连接" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock x:Name="NetIp" Text="EasyTier 虚拟局域网" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+                        <Button Content="进入联机大厅" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,12,0,0"
+                                Click="BtnMultiplayer_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="18,14" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="当前账户" Style="{StaticResource Label}"/>
+                        <TextBlock x:Name="AccountText" Text="离线" FontSize="14" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="切换账户" Style="{StaticResource LinkButton}" Click="BtnAccount_Click"/>
+                            <TextBlock Text="·" Foreground="#C3CFC8" Margin="8,0"/>
+                            <Button Content="打开游戏目录" Style="{StaticResource LinkButton}" Click="BtnOpenDir_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- 版本选择 -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,16,0,0" Padding="20,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="游戏版本" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="VersionCombo" Width="300" Margin="16,0,0,0" Style="{StaticResource StdComboBox}"
+                              SelectionChanged="VersionCombo_SelectionChanged"/>
+                    <Button Content="刷新" Style="{StaticResource SecondaryButton}" Height="34" Margin="10,0,0,0" Click="BtnRefresh_Click"/>
+                    <Button Content="下载新版本" Style="{StaticResource PrimaryButton}" Height="34" Margin="10,0,0,0" Click="BtnDownload_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="VersionHint" Grid.Row="1" Style="{StaticResource Sub}" Margin="0,10,0,0"
+                           Text="已安装的版本会显示在这里。启动器会自动补全缺失的依赖库与资源文件。"/>
+            </Grid>
+        </Border>
+
+        <!-- 提示 + 资源下载入口 -->
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}" Padding="20,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="使用提示" Style="{StaticResource H2}"/>
+                <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="• 首次启动会自动下载依赖库和资源文件（约 3000 个小文件），请耐心等待。"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="• 想和朋友联机？在「联机大厅」创建房间，对方粘贴房间码即可进入同一个虚拟局域网。"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="• 房主在游戏里点「对局域网开放」后，把聊天栏提示的端口填进联机大厅，其他人就能用虚拟 IP 直连。"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="• 模组、资源包、光影、数据包都在「资源下载」里联网搜，选好版本一键装进去。"/>
+                    <TextBlock Style="{StaticResource Sub}"
+                               Text="• 每个版本都是隔离目录，删版本不会影响其他版本的模组和存档。"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 资源下载入口：官网资源库已下线，全部收到启动器里 -->
+        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="16,0,0,0" Padding="20,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="资源下载" Style="{StaticResource H2}"/>
+                <TextBlock Grid.Row="1" Style="{StaticResource Sub}" Margin="0,8,0,0" TextWrapping="Wrap" LineHeight="19"
+                           Text="联网搜索 Modrinth 上的模组、整合包、资源包、光影、数据包，共 14 万+ 资源。选好游戏版本和加载器，点一下直接装进 mods / shaderpacks。"/>
+                <WrapPanel Grid.Row="2" Margin="0,12,0,0" VerticalAlignment="Top">
+                    <Border Background="#F2F5FA" CornerRadius="9" Padding="9,4" Margin="0,0,6,6">
+                        <TextBlock Text="模组 8 万+" FontSize="10.5" Foreground="#54627A"/>
+                    </Border>
+                    <Border Background="#F2F5FA" CornerRadius="9" Padding="9,4" Margin="0,0,6,6">
+                        <TextBlock Text="整合包 2 万+" FontSize="10.5" Foreground="#54627A"/>
+                    </Border>
+                    <Border Background="#F2F5FA" CornerRadius="9" Padding="9,4" Margin="0,0,6,6">
+                        <TextBlock Text="资源包 4 万+" FontSize="10.5" Foreground="#54627A"/>
+                    </Border>
+                    <Border Background="#F2F5FA" CornerRadius="9" Padding="9,4" Margin="0,0,6,6">
+                        <TextBlock Text="光影" FontSize="10.5" Foreground="#54627A"/>
+                    </Border>
+                    <Border Background="#F2F5FA" CornerRadius="9" Padding="9,4" Margin="0,0,6,6">
+                        <TextBlock Text="数据包 1.6 万+" FontSize="10.5" Foreground="#54627A"/>
+                    </Border>
+                </WrapPanel>
+                <Button Grid.Row="3" Content="打开资源下载 →" Style="{StaticResource PrimaryButton}" Height="36"
+                        Click="BtnResources_Click"/>
+            </Grid>
+        </Border>
+        </Grid>
+    </Grid>
+</UserControl>

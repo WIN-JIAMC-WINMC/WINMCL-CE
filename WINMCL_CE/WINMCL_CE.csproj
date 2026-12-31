@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>WINMCL_CE</AssemblyName>
+    <RootNamespace>WinmclCe</RootNamespace>
+    <Version>2.6.0</Version>
+    <AssemblyTitle>WINMCL_CE 启动器包</AssemblyTitle>
+    <Product>WINMCL_CE</Product>
+    <Company>WINMC</Company>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 与主启动器共用同一份节日表，保证 CE 引导页和主界面节日一致 -->
+    <Compile Include="..\WINMC-Launcher\Core\Festival.cs" Link="Festival.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 打包发布时把主启动器与版本信息放到 payload 下；未放置时跳过，保证源码可直接编译 -->
+    <EmbeddedResource Include="payload\WINMC-Launcher.exe" LogicalName="payload.WINMC-Launcher.exe" Condition="Exists('payload\WINMC-Launcher.exe')" />
+    <EmbeddedResource Include="payload\README-WINMCL_CE.txt" LogicalName="payload.README-WINMCL_CE.txt" Condition="Exists('payload\README-WINMCL_CE.txt')" />
+    <EmbeddedResource Include="payload\VERSION.txt" LogicalName="payload.VERSION.txt" Condition="Exists('payload\VERSION.txt')" />
+  </ItemGroup>
+
+</Project>
